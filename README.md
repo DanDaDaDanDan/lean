@@ -4,9 +4,12 @@ A multi-problem repository of complete, unconditional, `sorry`-free Lean 4 forma
 
 ## Formalized Problems
 
-| Problem | JSP ID | Library / Folder | Entry / Bridge | Axioms | Mathematical Source |
+| Problem | JSP ID | Library / Folder | Entry Point | Axioms | Mathematical Source |
 | --- | --- | --- | --- | --- | --- |
 | **Erdős Problem #338** (Restricted Order of Additive Bases) | `JSP-000280` | [`Erdos338/`](Erdos338/) | [`Erdos338/AuditBridge.lean`](Erdos338/AuditBridge.lean) | `[propext, Classical.choice, Quot.sound]` | Chen–Yang–Zhao, `arXiv:2611.33191` (2026); HHP (2003); Kneser (1953) |
+| **Erdős Problem #998** (Kesten's Bounded Remainder Theorem) | `JSP-000831` | [`Erdos998/`](Erdos998/) | [`Erdos998/Main.lean`](Erdos998/Main.lean) | `[propext, Classical.choice, Quot.sound]` | Hecke (1922); Ostrowski (1927, 1930); Kesten (1966); Furstenberg–Keynes–Shapiro (1973); Petersen (1973) |
+| **Erdős Problem #143** (Part (i): Integer Dilation Approximation & GCD Graphs) | `JSP-000145` | [`Erdos143/`](Erdos143/) | [`Erdos143.lean`](Erdos143.lean) | `[propext, Classical.choice, Quot.sound]` | Koukoulopoulos–Lamzouri–Lichtman, `arXiv:2502.09539` (2025) |
+| **Erdős Problem #293** (Minimal Excluded Denominator in $k$-Term Unit Fractions) | `JSP-000249` | [`Erdos293/`](Erdos293/) | [`Erdos293/Main.lean`](Erdos293/Main.lean) | `[propext, Classical.choice, Quot.sound]` | OpenAI (Sept 2026); Bloom–van Doorn (`hexagonmath.org/2610.00407v1`, Oct 2026); Erdős (1950); Takenouchi (1921) |
 
 ---
 
@@ -23,6 +26,9 @@ To build a single problem library:
 
 ```bash
 lake build Erdos338
+lake build Erdos998
+lake build Erdos143
+lake build Erdos293
 ```
 
 ---
@@ -31,50 +37,39 @@ lake build Erdos338
 
 ### `Erdos338` — Erdős Problem #338 (`JSP-000280`)
 
-A complete, unconditional, `sorry`-free Lean 4.33.1 formalization of **Shi-Qiang Chen, Quan-Hui Yang, and Lilu Zhao** (*"On a Problem of Erdős and Graham Related to Restricted Order"*, `arXiv:2611.33191`, 15 Nov 2026), resolving **Erdős Problem #338** (`JSP-000280`) and the Erdős–Graham problem on restricted order of additive bases.
+A complete, unconditional, `sorry`-free Lean 4.33.1 formalization of **Shi-Qiang Chen, Quan-Hui Yang, and Lilu Zhao** (*"On a Problem of Erdős and Graham Related to Restricted Order"*, `arXiv:2611.33191`, 15 Nov 2026), resolving **Erdős Problem #338** (`JSP-000280`). Core definitions (`HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`) in [`Erdos338/Defs.lean`](Erdos338/Defs.lean) are verbatim from DeepMind's `FormalConjectures/ErdosProblems/338.lean`.
 
-All core definitions (`HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`) in [`Erdos338/Defs.lean`](Erdos338/Defs.lean) are verbatim from DeepMind's [`FormalConjectures/ErdosProblems/338.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/338.lean).
+- **Targets (`Erdos338.AuditBridge`)**: `Erdos338.erdos_338`, `Erdos338.erdos_338_main`, `Erdos338.erdos_338.variants.basis_after_finite_removal`, `Erdos338.erdos_338.variants.same_order_after_finite_removal`, `Erdos338.locallyComplete_implies_uniformlyLocallyComplete`, `Erdos338.erdos_338.variants.bateman`.
+- **Prerequisites proved from first principles**: Hegyvári–Hennecart–Plagne (2003, Theorem 4) in `Erdos338/HHP.lean`; Kneser's Addition Theorem (1953, Statement IV) in `Erdos338/Kneser.lean`.
 
-| Target (`Erdos338.AuditBridge`) | Paper Result | Statement Summary |
-| --- | --- | --- |
-| `Erdos338.erdos_338` / `Erdos338.erdos_338_main` | Theorem 2 | A basis `A ⊆ ℕ` has finite restricted order iff `A` is locally complete (`IsLocallyComplete A`) |
-| `Erdos338.erdos_338.variants.basis_after_finite_removal` | Theorem 1 | If `A \ F` is a basis of finite order for every finite `F`, then `A` has finite restricted order |
-| `Erdos338.erdos_338.variants.same_order_after_finite_removal` | Corollary of Theorem 1 | If every `A \ F` (for finite `F`) has the same finite basis order `h`, then `A` has finite restricted order |
-| `Erdos338.locallyComplete_implies_uniformlyLocallyComplete` | Theorem 3 | Every locally complete set `A ⊆ ℕ` is uniformly locally complete modulo every `q ≥ 1` |
-| `Erdos338.erdos_338.variants.bateman` | Bateman's counterexample | For `h ≥ 3`, `{1} ∪ {x > 0 : h ∣ x}` has exact basis order `h` and no finite restricted order |
+### `Erdos998` — Erdős Problem #998 (`JSP-000831`)
 
-#### Classical Prerequisites Proved From First Principles (0 `sorry`, 0 Custom Axioms)
+A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of **Harry Kesten's Bounded Remainder Theorem (1966)** (*Acta Arith.* 12, 193–212), combining Hecke (1922) / Ostrowski (1927, 1930) sufficiency with the Fourier-analytic / $L^2$-cohomological necessity proof of Furstenberg–Keynes–Shapiro (1973) and Petersen (1973) on `AddCircle (1 : ℝ)`.
 
-- **`Erdos338/HHP.lean`**: Hegyvári–Hennecart–Plagne (2003, Theorem 4) — if `HasOrder A h`, then `lowerDens (restrictedSumSet A h) > 0` (`hhp_lowerDens_pos`).
-- **`Erdos338/Kneser.lean`**: Full elementary formalization of **Martin Kneser's Addition Theorem (1953, Statement IV)** via `e`-transformations (Hilfssatz 3, Statement VII, Statement VIII, Hilfssatz 5, Hilfssatz 4, Statement VI, Compression V, Statement IV) and its supercritical arithmetic-progression corollary (`kneser_supercritical_ap`).
+- **Targets (`Erdos998.Main`)**:
+  - `Erdos998.erdos_998_kesten`: for irrational `α` and `0 ≤ u < v ≤ 1`, `HasBoundedRemainder α u v ↔ ∃ k m : ℤ, v - u = (k : ℝ) * α + (m : ℝ)`.
+  - `Erdos998.kesten_bounded_remainder_iff`: alias for `erdos_998_kesten`.
+  - `Erdos998.erdos_998_kesten_le`: extension to all `0 ≤ u ≤ v ≤ 1`.
+  - `Erdos998.hasBoundedRemainder_iff_eventually` and `Erdos998.countInIco_eq_Icc`: equivalence bridges.
 
-#### Module Structure
+### `Erdos143` — Erdős Problem #143, Part (i) (`JSP-000145`)
 
-- `Erdos338/Defs.lean` — Verbatim Formal Conjectures definitions (`HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`) and local completeness / lower density helpers.
-- `Erdos338/HHP.lean` — Proof of Hegyvári–Hennecart–Plagne (2003) Lemma 2.
-- `Erdos338/Kneser.lean` — Proof of Kneser's Addition Theorem (1953, Statement IV) and `kneser_supercritical_ap`.
-- `Erdos338/DisjointRep.lean` — Proofs of Lemma 3 (disjoint representation counting) and Lemma 4 (AP in `R_K(A \ F)`).
-- `Erdos338/UniformLocal.lean` — Proof of Theorem 3 (`locallyComplete_implies_uniformlyLocallyComplete`).
-- `Erdos338/Main.lean` — Proofs of Theorem 2 (`erdos_338_local_to_global`, `erdos_338`), Theorem 1 (`erdos_338_basis_after_finite_removal`), and Corollary (`erdos_338_same_order_after_finite_removal`).
-- `Erdos338/AuditBridge.lean` — Verbatim Formal Conjectures theorem exports (`erdos_338.answer`, `erdos_338_main`, `erdos_338.variants.basis_after_finite_removal`, `erdos_338.variants.same_order_after_finite_removal`, `erdos_338.variants.bateman`).
+A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of **Dimitris Koukoulopoulos, Youness Lamzouri, and Jared Duker Lichtman** (*"Erdős's integer dilation approximation problem and GCD graphs"*, `arXiv:2502.09539`, Feb 2025), establishing Theorem 1 and Part (i) of Erdős Problem #143. The `WellSeparatedSet` definition and `erdos_143.parts.i` signature match DeepMind's `FormalConjectures/ErdosProblems/143.lean` verbatim.
 
-#### Verify Axioms (`Erdos338`)
+- **Targets (`Erdos143`)**:
+  - `Erdos143.erdos_143_log_sum`: `(∑' α : ↑(A ∩ Set.Icc 1 x), 1 / α) / Real.log x → 0` as `x → ∞` (Theorem 1 of KLL25).
+  - `Erdos143.erdos_143.parts.i`: `liminf (fun x => (A ∩ Set.Icc 1 x).ncard / x) atTop = 0`.
+- **Module stack (10 modules)**: `Basic`, `AnalyticNT` (Chebyshev, Mertens, Halberstam–Richert), `Bipartite`, `Behrend`, `GCDGraphs`, `GCDStructure` (Koukoulopoulos–Maynard GCD-graph structure theorem), `OverlapBasic` (Weyl equidistribution & Haight's lemma), `OverlapRational` (CRT/Möbius sieve), `RationalProp`, and `Erdos143.lean` (Abel summation & second-moment assembly).
+- **Scope note**: Covers Part (i) and Theorem 1 (`arXiv:2502.09539`). Part (ii) (`∑_{x ∈ A} 1 / (x log x) < ∞`) is not claimed here; see Mattia Apicella's independent October 2026 candidate disproof (`10.5281/zenodo.23676536`).
 
-```bash
-lake env lean --stdin <<'EOF'
-import Erdos338.Main
-import Erdos338.UniformLocal
-import Erdos338.AuditBridge
+### `Erdos293` — Erdős Problem #293 (`JSP-000249`)
 
-#print axioms Erdos338.erdos_338
-#print axioms Erdos338.erdos_338.variants.basis_after_finite_removal
-#print axioms Erdos338.erdos_338.variants.same_order_after_finite_removal
-#print axioms Erdos338.locallyComplete_implies_uniformlyLocallyComplete
-#print axioms Erdos338.erdos_338.variants.bateman
-EOF
-```
+A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of the doubly-exponential growth bounds $\log\log v(k) \asymp k$ for the minimal excluded denominator $v(k)$ in $k$-term unit-fraction representations of $1$, following the simplified exposition of **Thomas F. Bloom and Wouter van Doorn** (`hexagonmath.org/2610.00407v1`, Oct 2026) of **OpenAI's** September 2026 solution (replacing Vinogradov's 3-primes theorem with Selberg sieve + Schnirelmann addition).
 
-All theorems depend strictly on the three standard Lean axioms: `[propext, Classical.choice, Quot.sound]`.
+- **Targets (`Erdos293.Main`)**:
+  - `Erdos293.erdos_293_upper`, `Erdos293.erdos_293_lower`, `Erdos293.erdos_293` ($\log\log v(k) \asymp k$).
+  - `Erdos293.short_egyptian`, `Erdos293.occurs_in_short_rep`, `Erdos293.exists_semipractical_params`.
+- **Priority note**: OpenAI's September 25, 2026 release (`openai/math`) contains an earlier Lean formalization of `v(k)` (`EgyptianFractions.lean`); `Erdos293/` is an independent clean-room formalization of the Bloom–van Doorn exposition and does not claim priority over OpenAI's earlier formalization.
 
 ---
 
