@@ -11,6 +11,7 @@ A multi-problem repository of complete, unconditional, `sorry`-free Lean 4 forma
 | **Erdős Problem #143** (Part (i): Integer Dilation Approximation & GCD Graphs) | `JSP-000145` | [`Erdos143/`](Erdos143/) | [`Erdos143.lean`](Erdos143.lean) | `[propext, Classical.choice, Quot.sound]` | Koukoulopoulos–Lamzouri–Lichtman, `arXiv:2502.09539` (2025) |
 | **Erdős Problem #293** (Minimal Excluded Denominator in $k$-Term Unit Fractions) | `JSP-000249` | [`Erdos293/`](Erdos293/) | [`Erdos293/Main.lean`](Erdos293/Main.lean) | `[propext, Classical.choice, Quot.sound]` | OpenAI (Sept 2026); Bloom–van Doorn (`hexagonmath.org/2610.00407v1`, Oct 2026); Erdős (1950); Takenouchi (1921) |
 | **Erdős Problem #1040** (Infimal Lemniscate Area & Transfinite Diameter) | `JSP-000863` | [`Jsp0863/`](Jsp0863/) | [`Jsp0863.lean`](Jsp0863.lean) | `[propext, Classical.choice, Quot.sound]` | Tzachristas, `arXiv:2609.06050v1` (Sept 2026); Ghosh–Ramachandran (2026); Erdős–Herzog–Piranian (1958); Fekete (1923); Szegő (1924); Frostman (1935) |
+| **Erdős Problem #65** (Reciprocal Sum of Cycle Lengths) | `JSP-000083` | [`Jsp0083/`](Jsp0083/) | [`Jsp0083.lean`](Jsp0083.lean) | `[propext, Classical.choice, Quot.sound]` | Liu–Montgomery, *J. Amer. Math. Soc.* **36** (2023), 1191–1234 (`arXiv:2010.15802`); Komlós–Szemerédi (1994, 1996) |
 
 ---
 
@@ -31,6 +32,7 @@ lake build Erdos998
 lake build Erdos143
 lake build Erdos293
 lake build Jsp0863
+lake build Jsp0083
 ```
 
 ---
@@ -85,6 +87,17 @@ A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of 
   - `Jsp0863.erdos_1040_not_determined_by_transfiniteDiam`: Explicit compact infinite sets $F_1, F_2 \subset \mathbb{C}$ with $d(F_1) = d(F_2) = 0$ and $\vartheta(F_1) \neq \vartheta(F_2)$, disproving determination by transfinite diameter alone (Question 1).
   - `Jsp0863.transfiniteDiam_eq_logCap`: Fekete–Szegő identity $d(K) = \operatorname{cap}(K)$ for compact nonempty $K \subset \mathbb{C}$.
 - **Module stack (11 files, 12,728 lines)**: `Defs`, `EnergyPositivity`, `Discretization`, `Corridor`, `PotentialTheory`, `Frostman`, `Harnack`, `Balayage`, `Realization`, `Main`, and top-level `Jsp0863.lean`.
+
+### `Jsp0083` — Erdős Problem #65 (`JSP-000083`)
+
+A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of **Hong Liu and Richard Montgomery** (*"A solution to Erdős and Hajnal's odd cycle problem"*, *J. Amer. Math. Soc.* **36** (2023), 1191–1234, `arXiv:2010.15802`, Theorem 2.7 and Corollary 1.2), resolving **Erdős Problem #65** (`JSP-000083`, Part (i) and the sharp asymptotic constant $\frac{1}{2}\log k$). The `cycleLengths` definition and main theorem statements match DeepMind's `FormalConjectures/ErdosProblems/65.lean` verbatim.
+
+- **Targets (`Jsp0083.Main`, `Jsp0083.ExpanderPaths`, `Jsp0083.Defs`)**:
+  - `Jsp0083.erdos_65_liu_montgomery` (`erdos_65.variants.liu_montgomery`, Liu–Montgomery 2023 Corollary 1.2): For every $\varepsilon > 0$ and all sufficiently large $k$, every $n$-vertex simple graph $G$ with $kn$ edges satisfies $\sum_{a \in \mathcal{C}(G)} \frac{1}{a} \ge (\frac{1}{2} - \varepsilon)\log k$.
+  - `Jsp0083.erdos_65_parts_i` (`erdos_65.parts.i`): There exists $c > 0$ such that for all sufficiently large $k$, every $n$-vertex graph with $kn$ edges satisfies $\sum_{a \in \mathcal{C}(G)} \frac{1}{a} \ge c \log k$.
+  - `Jsp0083.liu_montgomery_expander_paths` (Theorem 2.7 / `mainthm`): Full sublinear-expander path-length machinery producing paths of every prescribed length in a wide interval between well-connected vertex sets.
+- **Module stack (12 files, 14,499 lines)**: `Defs`, `BipartiteExpander`, `ExpanderCore`, `ExpanderConnect`, `ShortestCycle`, `LargeExpansions`, `FindExpansions`, `TwinPath`, `RobustAdjuster`, `ExpanderPaths`, `Main`, and top-level `Jsp0083.lean`.
+- **Scope note**: Covers Part (i) and the sharp asymptotic lower bound $(\frac{1}{2} - o(1))\log k$ matching $K_{a,b}$ (Liu–Montgomery 2023, *JAMS*). The exact extremal question for all finite $k$ remains open for small $k$ (see Milojević–Montgomery–Pokrovskiy–Sudakov, `arXiv:2609.26401`, Sept 2026, for the large-$k$ exact $K_{k,n-k}$ refinement).
 
 ---
 

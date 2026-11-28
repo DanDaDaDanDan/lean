@@ -57,8 +57,20 @@ This repository contains clean-room Lean 4 formalizations authored by **`@DanDaD
 
 ### Mathematical Proof
 - **Ioannis Tzachristas**, *"A solution to the Erdős Problem #1040"*, `arXiv:2609.06050v1` (5 September 2026) — unconditional proof of Theorem 1.1 ($\vartheta(K) = 0$ for arbitrary compact $K \subset \mathbb{C}$ with $\operatorname{cap}(K) = 1$) and Corollary 7.3 (complete vanishing for all closed infinite $F \subset \mathbb{C}$ with transfinite diameter $\ge 1$).
-- **Subhroshekhar Ghosh and Koushik Ramachandran** (2026) — capacity-greater-than-one vanishing theorem and non-determination counterexamples at capacities in $(0, 1)$; **Manjunath Krishnapur, Erik Lundberg, and Koushik Ramachandran** (2025) — smooth-boundary capacity-one case; **Feng et al.** (2026) — counterexample to determination by capacity alone.
+- **Subhajit Ghosh and Koushik Ramachandran** (2026) — capacity-greater-than-one vanishing theorem and non-determination counterexamples at capacities in $(0, 1)$; **Manjunath Krishnapur, Erik Lundberg, and Koushik Ramachandran** (2025) — smooth-boundary capacity-one case; **Feng et al.** (2026) — counterexample to determination by capacity alone.
 - Classical foundations formalized from first principles: **Paul Erdős, Fritz Herzog, and George Piranian** (*J. Analyse Math.* **6**, 1958, 125–148, Problem 4); **Michael Fekete** (1923) and **Gábor Szegő** (1924) (transfinite diameter equals logarithmic capacity); **Otto Frostman** (1935) (equilibrium measure and Frostman's theorem); classical Harnack inequality and balayage of exterior harmonic measures.
 
 ### Lean 4 Formalization
 - **`@DanDaDaDanDan`** — Clean-room Lean 4.33.1 formalization (`Jsp0863.lean`, `Jsp0863/`). Written from scratch against Mathlib without copying any third-party Lean proof. No claim is made to the underlying mathematical proof.
+
+---
+
+## `Jsp0083` — Erdős Problem #65 (`JSP-000083`)
+
+### Mathematical Proof
+- **Hong Liu and Richard Montgomery**, *"A solution to Erdős and Hajnal's odd cycle problem"*, *Journal of the American Mathematical Society* **36** (2023), 1191–1234 (`arXiv:2010.15802`, Theorem 2.7 and Corollary 1.2) — proves both Part (i) ($\sum_{a \in \mathcal{C}(G)} 1/a \ge c \log k$) and the asymptotically sharp constant $(\frac{1}{2} - o(1))\log k$ matching complete bipartite graphs $K_{a,b}$.
+- Classical foundations formalized from first principles: **János Komlós and Endre Szemerédi** (1994, 1996) sublinear expander subgraph extraction; **Paul Erdős and András Hajnal** (1974) problem formulation.
+- Core `cycleLengths` definition and main theorem signatures (`erdos_65_parts_i`, `erdos_65_liu_montgomery`) adapted verbatim from **Google DeepMind's Formal Conjectures** (`FormalConjectures/ErdosProblems/65.lean`, Apache-2.0 License).
+
+### Lean 4 Formalization
+- **`@DanDaDaDanDan`** — Clean-room Lean 4.33.1 formalization (`Jsp0083.lean`, `Jsp0083/`). Written from scratch against Mathlib without copying any third-party Lean proof. No claim is made to the underlying mathematical proof.
