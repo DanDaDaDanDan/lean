@@ -1,7 +1,7 @@
 name = "lean"
 version = "0.1.0"
 keywords = ["math", "lean4", "erdos-problems", "formal-verification"]
-defaultTargets = ["Erdos338", "Erdos998", "Erdos293", "Erdos143"]
+defaultTargets = ["Erdos338", "Erdos998", "Erdos293", "Erdos143", "Jsp0863"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -24,3 +24,6 @@ name = "Erdos293"
 
 [[lean_lib]]
 name = "Erdos143"
+
+[[lean_lib]]
+name = "Jsp0863"

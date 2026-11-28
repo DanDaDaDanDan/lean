@@ -10,6 +10,7 @@ A multi-problem repository of complete, unconditional, `sorry`-free Lean 4 forma
 | **Erdős Problem #998** (Kesten's Bounded Remainder Theorem) | `JSP-000831` | [`Erdos998/`](Erdos998/) | [`Erdos998/Main.lean`](Erdos998/Main.lean) | `[propext, Classical.choice, Quot.sound]` | Hecke (1922); Ostrowski (1927, 1930); Kesten (1966); Furstenberg–Keynes–Shapiro (1973); Petersen (1973) |
 | **Erdős Problem #143** (Part (i): Integer Dilation Approximation & GCD Graphs) | `JSP-000145` | [`Erdos143/`](Erdos143/) | [`Erdos143.lean`](Erdos143.lean) | `[propext, Classical.choice, Quot.sound]` | Koukoulopoulos–Lamzouri–Lichtman, `arXiv:2502.09539` (2025) |
 | **Erdős Problem #293** (Minimal Excluded Denominator in $k$-Term Unit Fractions) | `JSP-000249` | [`Erdos293/`](Erdos293/) | [`Erdos293/Main.lean`](Erdos293/Main.lean) | `[propext, Classical.choice, Quot.sound]` | OpenAI (Sept 2026); Bloom–van Doorn (`hexagonmath.org/2610.00407v1`, Oct 2026); Erdős (1950); Takenouchi (1921) |
+| **Erdős Problem #1040** (Infimal Lemniscate Area & Transfinite Diameter) | `JSP-000863` | [`Jsp0863/`](Jsp0863/) | [`Jsp0863.lean`](Jsp0863.lean) | `[propext, Classical.choice, Quot.sound]` | Tzachristas, `arXiv:2609.06050v1` (Sept 2026); Ghosh–Ramachandran (2026); Erdős–Herzog–Piranian (1958); Fekete (1923); Szegő (1924); Frostman (1935) |
 
 ---
 
@@ -29,6 +30,7 @@ lake build Erdos338
 lake build Erdos998
 lake build Erdos143
 lake build Erdos293
+lake build Jsp0863
 ```
 
 ---
@@ -70,6 +72,19 @@ A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of 
   - `Erdos293.erdos_293_upper`, `Erdos293.erdos_293_lower`, `Erdos293.erdos_293` ($\log\log v(k) \asymp k$).
   - `Erdos293.short_egyptian`, `Erdos293.occurs_in_short_rep`, `Erdos293.exists_semipractical_params`.
 - **Priority note**: OpenAI's September 25, 2026 release (`openai/math`) contains an earlier Lean formalization of `v(k)` (`EgyptianFractions.lean`); `Erdos293/` is an independent clean-room formalization of the Bloom–van Doorn exposition and does not claim priority over OpenAI's earlier formalization.
+
+### `Jsp0863` — Erdős Problem #1040 (`JSP-000863`)
+
+A complete, unconditional, `sorry`-free clean-room Lean 4.33.1 formalization of **Ioannis Tzachristas** (*"A solution to the Erdős Problem #1040"*, `arXiv:2609.06050v1`, 5 Sept 2026), resolving **Erdős Problem #1040** (Erdős–Herzog–Piranian, 1958) completely without regularity assumptions.
+
+- **Targets (`Jsp0863.Main`, `Jsp0863.Defs`, `Jsp0863.PotentialTheory`)**:
+  - `Jsp0863.erdos_1040_vanishing` (Corollary 7.3): For every closed infinite $F \subset \mathbb{C}$ with transfinite diameter $d(F) \ge 1$, the infimal unit-lemniscate area satisfies $\vartheta(F) = 0$.
+  - `Jsp0863.infLemniscateArea_eq_zero_of_logCap_eq_one` (Theorem 1.1): $\vartheta(K) = 0$ for every compact $K \subset \mathbb{C}$ with $\operatorname{cap}(K) = 1$.
+  - `Jsp0863.infLemniscateArea_eq_zero_of_one_lt_logCap` (Proposition 7.1): $\vartheta(K) = 0$ for every compact $K \subset \mathbb{C}$ with $\operatorname{cap}(K) > 1$.
+  - `Jsp0863.infLemniscateArea_eq_zero_of_not_isBounded` (Proposition 7.2): $\vartheta(F) = 0$ for every unbounded $F \subset \mathbb{C}$.
+  - `Jsp0863.erdos_1040_not_determined_by_transfiniteDiam`: Explicit compact infinite sets $F_1, F_2 \subset \mathbb{C}$ with $d(F_1) = d(F_2) = 0$ and $\vartheta(F_1) \neq \vartheta(F_2)$, disproving determination by transfinite diameter alone (Question 1).
+  - `Jsp0863.transfiniteDiam_eq_logCap`: Fekete–Szegő identity $d(K) = \operatorname{cap}(K)$ for compact nonempty $K \subset \mathbb{C}$.
+- **Module stack (11 files, 12,728 lines)**: `Defs`, `EnergyPositivity`, `Discretization`, `Corridor`, `PotentialTheory`, `Frostman`, `Harnack`, `Balayage`, `Realization`, `Main`, and top-level `Jsp0863.lean`.
 
 ---
 

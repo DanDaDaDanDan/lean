@@ -50,3 +50,15 @@ This repository contains clean-room Lean 4 formalizations authored by **`@DanDaD
 
 ### Lean 4 Formalization
 - **`@DanDaDaDanDan`** — Independent clean-room Lean 4.33.1 formalization of the Bloom–van Doorn exposition (`Erdos293.lean`, `Erdos293/`). Earlier Lean formalization priority for `v(k)` belongs to OpenAI (`openai/math`, September 25, 2026). No claim is made to the underlying mathematical proof or to priority over OpenAI's earlier formalization.
+
+---
+
+## `Jsp0863` — Erdős Problem #1040 (`JSP-000863`)
+
+### Mathematical Proof
+- **Ioannis Tzachristas**, *"A solution to the Erdős Problem #1040"*, `arXiv:2609.06050v1` (5 September 2026) — unconditional proof of Theorem 1.1 ($\vartheta(K) = 0$ for arbitrary compact $K \subset \mathbb{C}$ with $\operatorname{cap}(K) = 1$) and Corollary 7.3 (complete vanishing for all closed infinite $F \subset \mathbb{C}$ with transfinite diameter $\ge 1$).
+- **Subhroshekhar Ghosh and Koushik Ramachandran** (2026) — capacity-greater-than-one vanishing theorem and non-determination counterexamples at capacities in $(0, 1)$; **Manjunath Krishnapur, Erik Lundberg, and Koushik Ramachandran** (2025) — smooth-boundary capacity-one case; **Feng et al.** (2026) — counterexample to determination by capacity alone.
+- Classical foundations formalized from first principles: **Paul Erdős, Fritz Herzog, and George Piranian** (*J. Analyse Math.* **6**, 1958, 125–148, Problem 4); **Michael Fekete** (1923) and **Gábor Szegő** (1924) (transfinite diameter equals logarithmic capacity); **Otto Frostman** (1935) (equilibrium measure and Frostman's theorem); classical Harnack inequality and balayage of exterior harmonic measures.
+
+### Lean 4 Formalization
+- **`@DanDaDaDanDan`** — Clean-room Lean 4.33.1 formalization (`Jsp0863.lean`, `Jsp0863/`). Written from scratch against Mathlib without copying any third-party Lean proof. No claim is made to the underlying mathematical proof.
