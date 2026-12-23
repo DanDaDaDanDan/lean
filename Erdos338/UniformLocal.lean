@@ -407,7 +407,7 @@ private lemma exists_stable_progression_mod_factorial {A : Set ℕ} {h : ℕ}
 
 /-- Pigeonhole lemma: every residue class modulo `g ≥ 1` attainable by `Σ(A)` is attainable
 using at most `g - 1` distinct elements of `A`. -/
-private lemma exists_finset_card_lt_of_subsetSums_mod {A : Set ℕ} {g : ℕ} (hg : 1 ≤ g)
+lemma exists_finset_card_lt_of_subsetSums_mod {A : Set ℕ} {g : ℕ} (hg : 1 ≤ g)
     {v : ℕ} (hv : ∃ n ∈ subsetSums A, n % g = v % g) :
     ∃ E : Finset ℕ, (∀ a ∈ E, a ∈ A) ∧ E.card ≤ g - 1 ∧ (∑ a ∈ E, a) % g = v % g := by
   classical

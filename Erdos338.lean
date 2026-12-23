@@ -5,3 +5,5 @@ import Erdos338.DisjointRep
 import Erdos338.UniformLocal
 import Erdos338.Main
 import Erdos338.AuditBridge
+import Erdos338.UniformBound
+import Erdos338.Bounded

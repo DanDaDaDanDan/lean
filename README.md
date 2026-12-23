@@ -6,7 +6,7 @@ A multi-problem repository of complete, unconditional, `sorry`-free Lean 4 forma
 
 | Problem | JSP ID | Library / Folder | Entry Point | Axioms | Mathematical Source |
 | --- | --- | --- | --- | --- | --- |
-| **Erdős Problem #338** (Restricted Order of Additive Bases) | `JSP-000280` | [`Erdos338/`](Erdos338/) | [`Erdos338/AuditBridge.lean`](Erdos338/AuditBridge.lean) | `[propext, Classical.choice, Quot.sound]` | Chen–Yang–Zhao, `arXiv:2611.33191` (2026); HHP (2003); Kneser (1953) |
+| **Erdős Problem #338** (Restricted Order of Additive Bases) | `JSP-000280` | [`Erdos338/`](Erdos338/) | [`Erdos338/AuditBridge.lean`](Erdos338/AuditBridge.lean), [`Erdos338/Bounded.lean`](Erdos338/Bounded.lean) | `[propext, Classical.choice, Quot.sound]` | Chen–Yang–Zhao, `arXiv:2611.33191` (2026); HHP (2003); Kneser (1953) |
 | **Erdős Problem #998** (Kesten's Bounded Remainder Theorem) | `JSP-000831` | [`Erdos998/`](Erdos998/) | [`Erdos998/Main.lean`](Erdos998/Main.lean) | `[propext, Classical.choice, Quot.sound]` | Hecke (1922); Ostrowski (1927, 1930); Kesten (1966); Furstenberg–Keynes–Shapiro (1973); Petersen (1973) |
 | **Erdős Problem #143** (Part (i): Integer Dilation Approximation & GCD Graphs) | `JSP-000145` | [`Erdos143/`](Erdos143/) | [`Erdos143.lean`](Erdos143.lean) | `[propext, Classical.choice, Quot.sound]` | Koukoulopoulos–Lamzouri–Lichtman, `arXiv:2502.09539` (2025) |
 | **Erdős Problem #293** (Minimal Excluded Denominator in $k$-Term Unit Fractions) | `JSP-000249` | [`Erdos293/`](Erdos293/) | [`Erdos293/Main.lean`](Erdos293/Main.lean) | `[propext, Classical.choice, Quot.sound]` | OpenAI (Sept 2026); Bloom–van Doorn (`hexagonmath.org/2610.00407v1`, Oct 2026); Erdős (1950); Takenouchi (1921) |
@@ -41,10 +41,14 @@ lake build Jsp0083
 
 ### `Erdos338` — Erdős Problem #338 (`JSP-000280`)
 
-A complete, unconditional, `sorry`-free Lean 4.33.1 formalization of **Shi-Qiang Chen, Quan-Hui Yang, and Lilu Zhao** (*"On a Problem of Erdős and Graham Related to Restricted Order"*, `arXiv:2611.33191`, 15 Nov 2026), resolving **Erdős Problem #338** (`JSP-000280`). Core definitions (`HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`) in [`Erdos338/Defs.lean`](Erdos338/Defs.lean) are verbatim from DeepMind's `FormalConjectures/ErdosProblems/338.lean`.
+A complete, unconditional, `sorry`-free Lean 4.33.1 formalization of **Shi-Qiang Chen, Quan-Hui Yang, and Lilu Zhao** (*"On a Problem of Erdős and Graham Related to Restricted Order"*, `arXiv:2611.33191`, 15 Nov 2026), settling the first question of **Erdős Problem #338** (`JSP-000280`), when the restricted order exists. `Erdos338/Bounded.lean` adds the second question and a criterion for the third. Core definitions (`HasOrder`, `HasRestrictedOrder`, `basisOrder`, `restrictedOrder`) in [`Erdos338/Defs.lean`](Erdos338/Defs.lean) are verbatim from DeepMind's `FormalConjectures/ErdosProblems/338.lean`.
 
 - **Targets (`Erdos338.AuditBridge`)**: `Erdos338.erdos_338`, `Erdos338.erdos_338_main`, `Erdos338.erdos_338.variants.basis_after_finite_removal`, `Erdos338.erdos_338.variants.same_order_after_finite_removal`, `Erdos338.locallyComplete_implies_uniformlyLocallyComplete`, `Erdos338.erdos_338.variants.bateman`.
 - **Prerequisites proved from first principles**: Hegyvári–Hennecart–Plagne (2003, Theorem 4) in `Erdos338/HHP.lean`; Kneser's Addition Theorem (1953, Statement IV) in `Erdos338/Kneser.lean`.
+- **Second question, bound in terms of the order (`Erdos338.Bounded`, `Erdos338.UniformBound`)**: `Erdos338.erdos_338_bounded` and `Erdos338.erdos_338_restrictedOrder_le` give a function `f` such that every basis of order `h` with a finite restricted order has restricted order at most `f h`. The new step is `Erdos338.uniformlyLocallyComplete_of_order`, a version of Chen–Yang–Zhao's Theorem 3 with a constant depending only on `h`.
+- **Third question, equality with the order (`Erdos338.Bounded`)**: `Erdos338.erdos_338_eq_order_iff` shows that a basis `A` of order `h ≥ 2` has restricted order `h` if and only if all but finitely many integers `a + a + s` (`a ∈ A`, `s` a sum of at most `h - 2` elements of `A`) are sums of at most `h` distinct elements of `A`. `Erdos338.erdos_338_eq_order_two_iff` is the case `h = 2`; `Erdos338.erdos_338_eq_order_one` is the case `h = 1`.
+- **Scope note**: the third question asks for "necessary and sufficient conditions" without saying what form they should take. The criterion here is a proved equivalence that reduces the question to sums with one repeated term. It is not a condition on residues or density.
+- **Priority note**: Rahim Iqbal announced an earlier Lean proof that the restricted order is bounded in terms of the order, and a characterization of equality for `h = 2` (December 2026, `JSP-000280` PR #5900). The proofs here were written without consulting that source code, and no priority over it is claimed.
 
 ### `Erdos998` — Erdős Problem #998 (`JSP-000831`)
 

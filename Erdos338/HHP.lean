@@ -372,11 +372,15 @@ private lemma eventually_pref_ge {B : Set ℕ} (hB : B.Infinite) (k : ℕ) :
   calc k = hTfin.toFinset.card := by rw [← Set.ncard_eq_toFinset_card T hTfin, hTcard]
     _ ≤ (pref B N).card := Finset.card_le_card hsub
 
-/-- **Lemma 2 (Hegyvári–Hennecart–Plagne 2003, Theorem 4)**:
-If `A ⊆ ℕ` has finite ordinary order `h ≥ 1`, then `lowerDens (restrictedSumSet A h) > 0`. -/
-theorem hhp_lowerDens_pos {A : Set ℕ} {h : ℕ} (_hh : 1 ≤ h) (hA : HasOrder A h) :
-    0 < lowerDens (restrictedSumSet A h) := by
+/-- **Uniform form of Lemma 2 (Hegyvári–Hennecart–Plagne 2003, Theorem 4)**: the lower
+density of `R_h(A)` is bounded below by a positive constant depending only on `h`. -/
+theorem hhp_lowerDens_uniform (h : ℕ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ A : Set ℕ, HasOrder A h → c ≤ lowerDens (restrictedSumSet A h) := by
   classical
+  have hc : 0 < 8 * 2 ^ h * (Fintype.card (Pattern h) * (1 + h * (h + 1)) ^ h) :=
+    Nat.mul_pos (by positivity) (Nat.mul_pos Fintype.card_pos (pow_pos (by omega) _))
+  refine ⟨1 / ((8 * 2 ^ h * (Fintype.card (Pattern h) * (1 + h * (h + 1)) ^ h) : ℕ) : ℝ),
+    div_pos one_pos (Nat.cast_pos.2 hc), fun A hA ↦ ?_⟩
   let B := insert 0 A
   let q : ℕ := 2 ^ h
   let K : ℕ := Fintype.card (Pattern h) * (1 + h * (h + 1)) ^ h
@@ -453,9 +457,14 @@ theorem hhp_lowerDens_pos {A : Set ℕ} {h : ℕ} (_hh : 1 ≤ h) (hA : HasOrder
     · simp [countPos]
     · rw [div_le_one (Nat.cast_pos.2 hN)]
       exact_mod_cast (Finset.card_filter_le (Finset.Icc 1 N) _).trans (by simp)
-  have hle : (1 : ℝ) / (D : ℝ) ≤ lowerDens (restrictedSumSet A h) :=
-    le_liminf_of_le hcobdd hev
-  exact (div_pos one_pos (Nat.cast_pos.2 hD)).trans_le hle
+  exact le_liminf_of_le hcobdd hev
+
+/-- **Lemma 2 (Hegyvári–Hennecart–Plagne 2003, Theorem 4)**:
+If `A ⊆ ℕ` has finite ordinary order `h ≥ 1`, then `lowerDens (restrictedSumSet A h) > 0`. -/
+theorem hhp_lowerDens_pos {A : Set ℕ} {h : ℕ} (_hh : 1 ≤ h) (hA : HasOrder A h) :
+    0 < lowerDens (restrictedSumSet A h) := by
+  obtain ⟨c, hc, hcA⟩ := hhp_lowerDens_uniform h
+  exact hc.trans_le (hcA A hA)
 
 end MainHHP
 
