@@ -12,7 +12,8 @@ This repository contains clean-room Lean 4 formalizations authored by **`@DanDaD
 - Core definitions and target theorem signatures adapted verbatim from **Google DeepMind's Formal Conjectures** (`FormalConjectures/ErdosProblems/338.lean`, Apache-2.0 License).
 
 ### Lean 4 Formalization
-- **`@DanDaDaDanDan`** — Clean-room Lean 4.33.1 formalization (`Erdos338/`). No claim is made to the underlying mathematical proof.
+- **`@DanDaDaDanDan`** — Clean-room Lean 4.33.1 formalization (`Erdos338/`). No claim is made to the underlying proof of Chen, Yang and Zhao.
+- `Erdos338/UniformBound.lean` and `Erdos338/Bounded.lean` (the bound in terms of the order, and the criterion for equality) go beyond the Chen–Yang–Zhao paper. Their proofs were developed for this repository with AI assistance (Claude). **Rahim Iqbal** announced an earlier Lean proof of the bound and of the `h = 2` equality criterion (December 2026); that source code was not consulted, and no priority over it is claimed.
 
 ---
 

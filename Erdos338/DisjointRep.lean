@@ -508,22 +508,19 @@ private noncomputable def buildParams (h b : ℕ) (αh : ℝ) : ℕ → ParamRow
     (⟨αr, Lr, Qr⟩, αprev, tailAbove + 2 * r * Lr)
 
 set_option maxHeartbeats 600000 in
-/-- **Lemma 4 of Chen–Yang–Zhao (`arXiv:2611.33191`)**:
-If `lowerDens (R_h(A)) > 0` for some `h ≥ 1`, then for every `b ≥ 0`, there exist
-`K, g, N₀ ≥ 1` and `a < g` (independent of `F`) such that for every finite `F ⊆ A` with
-`|F| ≤ b` and every `n ≥ N₀` with `n % g = a`, `n ∈ R_K(A \ F)`. -/
-theorem lemma4_exists_ap_sdiff {A : Set ℕ} {h : ℕ} (hh : 1 ≤ h)
-    (hdens : 0 < lowerDens (restrictedSumSet A h)) (b : ℕ) :
-    ∃ (K g N₀ a : ℕ), 1 ≤ K ∧ 1 ≤ g ∧ 1 ≤ N₀ ∧ a < g ∧
-      ∀ F : Finset ℕ, F.card ≤ b →
-        ∀ n ≥ N₀, n % g = a → n ∈ restrictedSumSet (A \ (F : Set ℕ)) K := by
+/-- **Uniform form of Lemma 4 of Chen–Yang–Zhao (`arXiv:2611.33191`)**: the number `K` of
+summands depends only on `h`, on `b` and on a lower bound `α` for the lower density of `R_h(A)`,
+and not on the set `A`. -/
+theorem lemma4_uniform {h : ℕ} (hh : 1 ≤ h) {α : ℝ} (hα : 0 < α) (b : ℕ) :
+    ∃ K : ℕ, 1 ≤ K ∧ ∀ A : Set ℕ, α ≤ lowerDens (restrictedSumSet A h) →
+      ∃ (g N₀ a : ℕ), 1 ≤ g ∧ 1 ≤ N₀ ∧ a < g ∧
+        ∀ F : Finset ℕ, F.card ≤ b →
+          ∀ n ≥ N₀, n % g = a → n ∈ restrictedSumSet (A \ (F : Set ℕ)) K := by
   classical
-  -- Step 1: Choose `αh` with `0 < αh < min 1 (lowerDens (R_h(A)))`.
-  let αh : ℝ := min (1 / 2) (lowerDens (restrictedSumSet A h) / 2)
-  have hαh_pos : 0 < αh := lt_min (by norm_num) (half_pos hdens)
+  -- Step 1: Choose `αh` with `0 < αh < min 1 α`.
+  let αh : ℝ := min (1 / 2) (α / 2)
+  have hαh_pos : 0 < αh := lt_min (by norm_num) (half_pos hα)
   have hαh_lt1 : αh < 1 := lt_of_le_of_lt (min_le_left _ _) (by norm_num)
-  have hαh_lt_ld : αh < lowerDens (restrictedSumSet A h) :=
-    lt_of_le_of_lt (min_le_right _ _) (half_lt_self hdens)
   -- Accessors for `1 ≤ r ≤ h`:
   let row (r : ℕ) : ParamRow := (buildParams h b αh (h - r)).1
   let α_at (r : ℕ) : ℝ :=
@@ -645,6 +642,16 @@ theorem lemma4_exists_ap_sdiff {A : Set ℕ} {h : ℕ} (hh : 1 ≤ h)
       have ht := htail_eq (h - (r + 1)) (by omega)
       rw [hsub2] at ht
       simp only [Q_at, L_at, row, hsub, buildParams, hsub3, ht]
+  -- Define `K = ∑ r ∈ Finset.Icc 1 h, 2 * r * L_at r`.
+  let K : ℕ := ∑ r ∈ Finset.Icc 1 h, 2 * r * L_at r
+  have hK1 : 1 ≤ K := by
+    have h1 : 2 * 1 * L_at 1 ≤ K :=
+      Finset.single_le_sum (f := fun r ↦ 2 * r * L_at r) (fun _ _ ↦ Nat.zero_le _) (Finset.mem_Icc.2 ⟨le_rfl, hh⟩)
+    have hL1 := hL_ge8 1 le_rfl hh
+    omega
+  refine ⟨K, hK1, fun A hdens ↦ ?_⟩
+  have hαh_lt_ld : αh < lowerDens (restrictedSumSet A h) :=
+    (lt_of_le_of_lt (min_le_right _ _) (half_lt_self hα)).trans_le hdens
   -- Step 2: Density lower bound on `∑_{r=1}^h L_r |C_r ∩ [0, X]|`.
   let D (r : ℕ) : Set ℕ := Dset A r (Q_at r)
   let C (r : ℕ) : Set ℕ := insert 0 (D r)
@@ -940,14 +947,7 @@ theorem lemma4_exists_ap_sdiff {A : Set ℕ} {h : ℕ} (hh : 1 ≤ h)
         ∑ r' ∈ I, if r' = r then L_at r' else 0 :=
       Finset.sum_congr rfl fun r' _ ↦ by split_ifs <;> simp
     rw [hsimp, Finset.sum_ite_eq' I r L_at, if_pos hr]
-  -- Define `K = ∑ r ∈ Finset.Icc 1 h, 2 * r * L_at r`.
-  let K : ℕ := ∑ r ∈ Finset.Icc 1 h, 2 * r * L_at r
-  have hK1 : 1 ≤ K := by
-    have h1 : 2 * 1 * L_at 1 ≤ K :=
-      Finset.single_le_sum (f := fun r ↦ 2 * r * L_at r) (fun _ _ ↦ Nat.zero_le _) (Finset.mem_Icc.2 ⟨le_rfl, hh⟩)
-    have hL1 := hL_ge8 1 le_rfl hh
-    omega
-  refine ⟨K, g, N₀, a, hK1, hg1, hN₀1, hag, fun F hF n hn hmod ↦ ?_⟩
+  refine ⟨g, N₀, a, hg1, hN₀1, hag, fun F hF n hn hmod ↦ ?_⟩
   obtain ⟨d, hdC, hdsum⟩ := hAP n hn hmod
   -- Verify budget hypothesis `hQ` for `greedy_disjoint_select`!
   have hQ_budget : ∀ k : Fin m,
@@ -1059,5 +1059,85 @@ theorem lemma4_exists_ap_sdiff {A : Set ℕ} {h : ℕ} (hh : 1 ≤ h)
     exact hdsum
 
 end Lemma4
+
+/-- **Lemma 4 of Chen–Yang–Zhao (`arXiv:2611.33191`)**:
+If `lowerDens (R_h(A)) > 0` for some `h ≥ 1`, then for every `b ≥ 0`, there exist
+`K, g, N₀ ≥ 1` and `a < g` (independent of `F`) such that for every finite `F ⊆ A` with
+`|F| ≤ b` and every `n ≥ N₀` with `n % g = a`, `n ∈ R_K(A \ F)`. -/
+theorem lemma4_exists_ap_sdiff {A : Set ℕ} {h : ℕ} (hh : 1 ≤ h)
+    (hdens : 0 < lowerDens (restrictedSumSet A h)) (b : ℕ) :
+    ∃ (K g N₀ a : ℕ), 1 ≤ K ∧ 1 ≤ g ∧ 1 ≤ N₀ ∧ a < g ∧
+      ∀ F : Finset ℕ, F.card ≤ b →
+        ∀ n ≥ N₀, n % g = a → n ∈ restrictedSumSet (A \ (F : Set ℕ)) K := by
+  obtain ⟨K, hK, hA⟩ := lemma4_uniform hh hdens b
+  obtain ⟨g, N₀, a, h1, h2, h3, h4⟩ := hA A le_rfl
+  exact ⟨K, g, N₀, a, hK, h1, h2, h3, h4⟩
+
+/-- Assembly step: if `R_K(A \ F)` contains a fixed residue class modulo `g` from some point on
+whenever `|F| ≤ H`, and `H` distinct elements of `A` reach every class modulo `g`, then every
+large integer is a sum of at most `K + H` distinct elements of `A`. -/
+theorem hasRestrictedOrder_of_ap {A : Set ℕ} {K H g N₀ a : ℕ} (hg1 : 1 ≤ g) (hag : a < g)
+    (hH : ∀ r : ℕ, r < g → ∃ n ∈ restrictedSumSet A H, n % g = r)
+    (hAP : ∀ F : Finset ℕ, F.card ≤ H →
+      ∀ n ≥ N₀, n % g = a → n ∈ restrictedSumSet (A \ (F : Set ℕ)) K) :
+    HasRestrictedOrder A (K + H) := by
+  classical
+  -- For each `v ∈ Fin g`, pick `E_v ⊆ A` with `|E_v| ≤ H` and `∑ E_v ≡ (v + g - a) (mod g)`.
+  have hEv_ex : ∀ v : Fin g, ∃ E : Finset ℕ, (∀ u ∈ E, u ∈ A) ∧ E.card ≤ H ∧
+      ((∑ u ∈ E, u) + a) % g = v.1 := by
+    intro v
+    let target := (v.1 + g - a % g) % g
+    have htarget : target < g := Nat.mod_lt _ hg1
+    obtain ⟨n, ⟨E, hEA, hEcard, hEsum⟩, hmod⟩ := hH target htarget
+    refine ⟨E, hEA, hEcard, ?_⟩
+    rw [hEsum]
+    have h1 : (n + a) % g = (target + a % g) % g := by
+      rw [Nat.add_mod, hmod, ← Nat.add_mod]
+    rw [h1]
+    dsimp [target]
+    rw [Nat.mod_add_mod]
+    have h2 : a % g ≤ g := (Nat.mod_lt a hg1).le
+    have h3 : v.1 + g - a % g + a % g = v.1 + g := Nat.sub_add_cancel (by omega)
+    rw [h3, Nat.add_mod_right, Nat.mod_eq_of_lt v.2]
+  let E : Fin g → Finset ℕ := fun v ↦ Classical.choose (hEv_ex v)
+  have hEA : ∀ v, ∀ u ∈ E v, u ∈ A := fun v ↦ (Classical.choose_spec (hEv_ex v)).1
+  have hEcard : ∀ v, (E v).card ≤ H := fun v ↦ (Classical.choose_spec (hEv_ex v)).2.1
+  have hEmod : ∀ v, ((∑ u ∈ E v, u) + a) % g = v.1 := fun v ↦ (Classical.choose_spec (hEv_ex v)).2.2
+  let eVal (v : Fin g) : ℕ := ∑ u ∈ E v, u
+  let M : ℕ := N₀ + (Finset.univ : Finset (Fin g)).sup eVal
+  refine eventually_atTop.2 ⟨M, fun n hn ↦ ?_⟩
+  let v : Fin g := ⟨n % g, Nat.mod_lt n hg1⟩
+  have hev_le : eVal v ≤ (Finset.univ : Finset (Fin g)).sup eVal :=
+    Finset.le_sup (Finset.mem_univ v)
+  have hdiff_ge : N₀ ≤ n - eVal v := by dsimp [M] at hn; omega
+  have hdiff_mod : (n - eVal v) % g = a := by
+    have : NeZero g := ⟨by omega⟩
+    have hle : eVal v ≤ n := by dsimp [M] at hn; omega
+    have h1 : ((eVal v + a : ℕ) : ZMod g) = (n : ZMod g) := by
+      apply (ZMod.natCast_eq_natCast_iff _ _ g).2
+      rw [Nat.ModEq, hEmod v]
+    have h2 : ((n - eVal v : ℕ) : ZMod g) = (a : ZMod g) := by
+      have hcast : ((n - eVal v : ℕ) : ZMod g) + (eVal v : ZMod g) = (n : ZMod g) := by
+        rw [← Nat.cast_add, Nat.sub_add_cancel hle]
+      rw [Nat.cast_add] at h1
+      linear_combination hcast - h1
+    have h3 := (ZMod.natCast_eq_natCast_iff (n - eVal v) a g).1 h2
+    rw [Nat.ModEq] at h3
+    rwa [Nat.mod_eq_of_lt hag] at h3
+  obtain ⟨U, hUmem, hUcard, hUsum⟩ := hAP (E v) (hEcard v) (n - eVal v) hdiff_ge hdiff_mod
+  have hdisj : Disjoint U (E v) := by
+    rw [Finset.disjoint_left]
+    intro u huU huE
+    exact (hUmem u huU).2 (Finset.mem_coe.2 huE)
+  refine ⟨U ∪ E v, ?_, ?_, ?_⟩
+  · intro u hu
+    rcases Finset.mem_union.1 hu with h1 | h2
+    · exact (hUmem u h1).1
+    · exact hEA v u h2
+  · calc (U ∪ E v).card ≤ U.card + (E v).card := Finset.card_union_le _ _
+      _ ≤ K + H := Nat.add_le_add hUcard (hEcard v)
+  · rw [Finset.sum_union hdisj, hUsum]
+    change (n - eVal v) + eVal v = n
+    exact Nat.sub_add_cancel (by dsimp [M] at hn; omega)
 
 end Erdos338

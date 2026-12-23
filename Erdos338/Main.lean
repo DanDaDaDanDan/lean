@@ -57,63 +57,7 @@ theorem erdos_338_local_to_global {A : Set ℕ} (hbasis : ∃ h, HasOrder A h) :
     obtain ⟨H, hH⟩ := locallyComplete_implies_uniformlyLocallyComplete hh hA hlc
     have hdens : 0 < lowerDens (restrictedSumSet A h) := hhp_lowerDens_pos hh hA
     obtain ⟨K, g, N₀, a, _, hg1, _, hag, hAP⟩ := lemma4_exists_ap_sdiff hh hdens H
-    -- For each `v ∈ Fin g`, pick `E_v ⊆ A` with `|E_v| ≤ H` and `∑ E_v ≡ (v + g - a) (mod g)`.
-    have hEv_ex : ∀ v : Fin g, ∃ E : Finset ℕ, (∀ u ∈ E, u ∈ A) ∧ E.card ≤ H ∧
-        ((∑ u ∈ E, u) + a) % g = v.1 := by
-      intro v
-      let target := (v.1 + g - a % g) % g
-      have htarget : target < g := Nat.mod_lt _ hg1
-      obtain ⟨n, ⟨E, hEA, hEcard, hEsum⟩, hmod⟩ := hH g hg1 target htarget
-      refine ⟨E, hEA, hEcard, ?_⟩
-      rw [hEsum]
-      have h1 : (n + a) % g = (target + a % g) % g := by
-        rw [Nat.add_mod, hmod, ← Nat.add_mod]
-      rw [h1]
-      dsimp [target]
-      rw [Nat.mod_add_mod]
-      have h2 : a % g ≤ g := (Nat.mod_lt a hg1).le
-      have h3 : v.1 + g - a % g + a % g = v.1 + g := Nat.sub_add_cancel (by omega)
-      rw [h3, Nat.add_mod_right, Nat.mod_eq_of_lt v.2]
-    let E : Fin g → Finset ℕ := fun v ↦ Classical.choose (hEv_ex v)
-    have hEA : ∀ v, ∀ u ∈ E v, u ∈ A := fun v ↦ (Classical.choose_spec (hEv_ex v)).1
-    have hEcard : ∀ v, (E v).card ≤ H := fun v ↦ (Classical.choose_spec (hEv_ex v)).2.1
-    have hEmod : ∀ v, ((∑ u ∈ E v, u) + a) % g = v.1 := fun v ↦ (Classical.choose_spec (hEv_ex v)).2.2
-    let eVal (v : Fin g) : ℕ := ∑ u ∈ E v, u
-    let M : ℕ := N₀ + (Finset.univ : Finset (Fin g)).sup eVal
-    refine ⟨K + H, eventually_atTop.2 ⟨M, fun n hn ↦ ?_⟩⟩
-    let v : Fin g := ⟨n % g, Nat.mod_lt n hg1⟩
-    have hev_le : eVal v ≤ (Finset.univ : Finset (Fin g)).sup eVal :=
-      Finset.le_sup (Finset.mem_univ v)
-    have hdiff_ge : N₀ ≤ n - eVal v := by dsimp [M] at hn; omega
-    have hdiff_mod : (n - eVal v) % g = a := by
-      have : NeZero g := ⟨by omega⟩
-      have hle : eVal v ≤ n := by dsimp [M] at hn; omega
-      have h1 : ((eVal v + a : ℕ) : ZMod g) = (n : ZMod g) := by
-        apply (ZMod.natCast_eq_natCast_iff _ _ g).2
-        rw [Nat.ModEq, hEmod v]
-      have h2 : ((n - eVal v : ℕ) : ZMod g) = (a : ZMod g) := by
-        have hcast : ((n - eVal v : ℕ) : ZMod g) + (eVal v : ZMod g) = (n : ZMod g) := by
-          rw [← Nat.cast_add, Nat.sub_add_cancel hle]
-        rw [Nat.cast_add] at h1
-        linear_combination hcast - h1
-      have h3 := (ZMod.natCast_eq_natCast_iff (n - eVal v) a g).1 h2
-      rw [Nat.ModEq] at h3
-      rwa [Nat.mod_eq_of_lt hag] at h3
-    obtain ⟨U, hUmem, hUcard, hUsum⟩ := hAP (E v) (hEcard v) (n - eVal v) hdiff_ge hdiff_mod
-    have hdisj : Disjoint U (E v) := by
-      rw [Finset.disjoint_left]
-      intro u huU huE
-      exact (hUmem u huU).2 (Finset.mem_coe.2 huE)
-    refine ⟨U ∪ E v, ?_, ?_, ?_⟩
-    · intro u hu
-      rcases Finset.mem_union.1 hu with h1 | h2
-      · exact (hUmem u h1).1
-      · exact hEA v u h2
-    · calc (U ∪ E v).card ≤ U.card + (E v).card := Finset.card_union_le _ _
-        _ ≤ K + H := Nat.add_le_add hUcard (hEcard v)
-    · rw [Finset.sum_union hdisj, hUsum]
-      change (n - eVal v) + eVal v = n
-      exact Nat.sub_add_cancel (by dsimp [M] at hn; omega)
+    exact ⟨K + H, hasRestrictedOrder_of_ap hg1 hag (hH g hg1) hAP⟩
 
 /-- The necessary and sufficient condition answering `Erdos338.erdos_338`. -/
 def erdos_338_answer : Set ℕ → Prop := IsLocallyComplete
